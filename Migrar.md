@@ -58,7 +58,7 @@ Hecho esto, reinicie el servicio de Postgresql
 
 `sudo systemctl restart postgresql`
 
-7. El siguiente paso, será el de instalar la interfaz gráfica _pgadmin4_ que le permitirá realizar acciones administrativas sobre la base de datos, o hacer acciones de consulta, respaldo, etc., para ello (suponiendo está en Debian)
+7. El siguiente paso, será el de instalar la interfaz gráfica _pgadmin4_ que le permitirá realizar acciones administrativas sobre la base de datos, o hacer acciones de consulta, respaldo, etc., para ello (suponiendo que cuenta con una distribución de Linux basada en Debian)
 >
 >`curl https://www.pgadmin.org/static/packages_pgadmin_org.pub | sudo apt-key add`
 >
@@ -67,26 +67,26 @@ Hecho esto, reinicie el servicio de Postgresql
 
 Por último, instale el paquete
 
-`sudo apt install pgadmin4`
+`sudo apt install pgadmin4-web`
 
-Esta acción le instalará varios paquetes que le permitirán tener instalado a pgadmin4 sobre Apache 2; en caso de que no con con éste último (por contar, por ejemplo con Nginx), instale pgadmin4-web en su lugar.
+Esta acción le instalará varios paquetes que le permitirán tener instalado a pgadmin4 sobre Apache 2; en caso de que no contar con éste último (por ejemplo, porque tiene Nginx), entonces instale pgadmin4 en su lugar.
 
 Hecho ésto, debe correr el script de configuración
 `sudo /usr/pgadmin4/bin/setup-web.sh`
 
-A fin de que únicamente el usuario que designe (el formato del usuario autorizado debe ser tipo correo electrónico) pueda acceder a esta interfaz gráfica.
+A fin de que únicamente el usuario que designe pueda acceder a esta interfaz gráfica. El formato del usuario autorizado debe ser tipo correo electrónico.
 
 Para mayor información respecto a instalación, no olvide consultar el sitio oficial de [Pgadmin](https://www.pgadmin.org/download/).
 
 ## Migración desde Sybase
 
-Una vez que cuente con Postgresql instalado, el siguiente paso será el de restaurar la base de datos con respecto a la del proyecto SII, a fin de que cuente tanto con la estructura así como con las tablas requeridas para poder emplear el sistema.
+Una vez que cuente con Postgresql instalado, el siguiente paso será el de restaurar la base de datos con respecto a la del proyecto SII a fin de que cuente tanto con la estructura así como con las tablas requeridas para poder emplear el sistema.
 
 ### Observación
 
-Debido a que el sistema fué creado en el Instituto Tecnológico de Ensenada (ITE), el schema empleado no es el público sino uno llamado precisamente de ésta manera: _ITE_. Si usted llegara a cambiar el nombre del esquema, deberá entonces modificar los procedimientos almacenados a fin de que no tenga problemas al momento de buscar la información.
+Debido a que el sistema fué creado en el Instituto Tecnológico de Ensenada (ITE), el schema empleado no es el público sino uno llamado precisamente _ITE_. Si usted llegara a cambiar el nombre del esquema, deberá entonces modificar los procedimientos almacenados a fin de que no tenga problemas al momento de buscar la información.
 
-Una vez tenga clonado el proyecto, encontrará dentro de la carpeta _bd_ al archivo _sii.sql_, mismo que contiene la estructura necesaria para que pueda usar el sistema (obviamente, las tablas no contienen nada de información ya que el siguiente paso será el de migrar la información desde Sybase hacia su base de postgres).
+Una vez tenga clonado el proyecto, encontrará dentro de la carpeta _bd_ al archivo _sii.sql_, mismo que contiene la estructura necesaria para que pueda usar al sistema (obviamente, las tablas no contienen nada de información ya que el siguiente paso será el de migrar la información desde Sybase hacia su base de postgres).
 
 Desde terminal, mueva al archivo _sii.sql_ hacia otra ruta (por ejemplo, /home/<su_usuario>/)
 
