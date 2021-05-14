@@ -40,3 +40,41 @@ Donde _bdtec_ para el ejemplo, será el nombre de la base de datos donde estará
 
 6. Permitir las conexiones remotas hacia la base de datos
 
+`sudo vim /etc/postgresql/13/main/pg_hba.conf`
+
+Para el ejemplo, se supondrá que la versión que tiene instalada es la 13; en caso de contar con otra versión, solamente deberá ajustar la ruta anterior por la correspondiente (no tendrá impacto alguno). 
+Además, se supone el uso del editor "vim" que no necesariamente tiene instalado en su sistema; por lo que, si no está acostumbrado a emplearlo, puede emplear "nano" en su lugar (es decir, cambiar sudo _vim_ .... por sudo _nano_ ...).
+
+Una vez que esté en el archivo para ser editado, necesita modificarlo para que se observe lo siguiente:
+>
+> host    all             all             127.0.0.1/32            md5
+>
+> #IPv6 local connections:
+>
+> host    all             all             ::1/128                	md5
+>
+
+Hecho esto, reinicie el servicio de Postgresql
+
+`sudo systemctl restart postgresql`
+
+7. El siguiente paso, será el de instalar la interfaz gráfica _pgadmin4_ que le permitirá realizar acciones administrativas sobre la base de datos, o hacer acciones de consulta, respaldo, etc., para ello (suponiendo está en Debian)
+>
+>`curl https://www.pgadmin.org/static/packages_pgadmin_org.pub | sudo apt-key add`
+>
+>`sudo sh -c 'echo "deb https://ftp.postgresql.org/pub/pgadmin/pgadmin4/apt/$(lsb_release -cs) pgadmin4 main" > /etc/apt/sources.list.d/pgadmin4.list && apt update'`
+>
+
+Por último, instale el paquete
+
+`sudo apt install pgadmin4`
+
+Esta acción le instalará varios paquetes que le permitirán tener instalado a pgadmin4 sobre Apache 2; en caso de que no con con éste último (por contar, por ejemplo con Nginx), instale pgadmin4-web en su lugar.
+
+Hecho ésto, debe correr el script de configuración
+`sudo /usr/pgadmin4/bin/setup-web.sh`
+
+A fin de que únicamente el usuario que designe (el formato del usuario autorizado debe ser tipo correo electrónico) pueda acceder a esta interfaz gráfica.
+
+
+
