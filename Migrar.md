@@ -1,7 +1,7 @@
 # Migración desde Sybase hacia Postgresql
 
 * [Instalación de Postgresql](#instalación-de-postgresql).
-* Migración desde Sybase.
+* [Migración desde Sybase](#migración-desde-sybase).
 
   * Obtener la información y descargar.
   * Adecuar la información.
@@ -43,7 +43,7 @@ Donde _bdtec_ para el ejemplo, será el nombre de la base de datos donde estará
 `sudo vim /etc/postgresql/13/main/pg_hba.conf`
 
 Para el ejemplo, se supondrá que la versión que tiene instalada es la 13; en caso de contar con otra versión, solamente deberá ajustar la ruta anterior por la correspondiente (no tendrá impacto alguno). 
-Además, se supone el uso del editor "vim" que no necesariamente tiene instalado en su sistema; por lo que, si no está acostumbrado a emplearlo, puede emplear "nano" en su lugar (es decir, cambiar sudo _vim_ .... por sudo _nano_ ...).
+Además, se supone el uso del editor "vim" que no necesariamente tiene instalado en su sistema; por lo que, si no está acostumbrado a emplearlo, puede emplear "nano" en su lugar (es decir, cambiar sudo _vim_ por sudo _nano_).
 
 Una vez que esté en el archivo para ser editado, necesita modificarlo para que se observe lo siguiente:
 >
@@ -75,6 +75,34 @@ Hecho ésto, debe correr el script de configuración
 `sudo /usr/pgadmin4/bin/setup-web.sh`
 
 A fin de que únicamente el usuario que designe (el formato del usuario autorizado debe ser tipo correo electrónico) pueda acceder a esta interfaz gráfica.
+
+Para mayor información respecto a instalación, no olvide consultar el sitio oficial de [Pgadmin](https://www.pgadmin.org/download/).
+
+## Migración desde Sybase
+
+Una vez que cuente con Postgresql instalado, el siguiente paso será el de restaurar la base de datos con respecto a la del proyecto SII, a fin de que cuente tanto con la estructura así como con las tablas requeridas para poder emplear el sistema.
+
+### Observación
+
+Debido a que el sistema fué creado en el Instituto Tecnológico de Ensenada (ITE), el schema empleado no es el público sino uno llamado precisamente de ésta manera: _ITE_. Si usted llegara a cambiar el nombre del esquema, deberá entonces modificar los procedimientos almacenados a fin de que no tenga problemas al momento de buscar la información.
+
+Una vez tenga clonado el proyecto, encontrará dentro de la carpeta _bd_ al archivo _sii.sql_, mismo que contiene la estructura necesaria para que pueda usar el sistema (obviamente, las tablas no contienen nada de información ya que el siguiente paso será el de migrar la información desde Sybase hacia su base de postgres).
+
+Desde terminal, mueva al archivo _sii.sql_ hacia otra ruta (por ejemplo, /home/<su_usuario>/)
+
+`sudo mv sii.sql /home/<su_usuario>/`
+
+Aún en consola, ingrese a postgresql
+
+`sudo -i -u postgres`
+
+Restablezca (restaure) la base de datos
+
+`psql -h localhost -p 5432 -U postgres -f “/home/<su_usuario>/sii.sql” bdtec`
+
+Suponiendo sea _bdtec_ el nombre de la base de datos que haya creado para el proyecto. En cuestión de segundos, contará con la base de datos del proyecto lista para que pueda migrar la información y tener con SII en activo.
+
+
 
 
 
