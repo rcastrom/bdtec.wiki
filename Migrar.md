@@ -203,3 +203,4 @@ Desde LibreOffice Calc, seleccione "Archivo->Abrir"
 La imagen presentada puede variar en base a la versión de LibreOffice que tenga instalada.
 
 
+
