@@ -144,7 +144,7 @@ Desde sybcentral, realice la consulta
 
 `SELECT * FROM carreras`
 
-![Consulta de carreras desde isql](/img/captura1.png)
+![Consulta de carreras desde isql](/assets/captura1.png)
 
 
 
