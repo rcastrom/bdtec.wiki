@@ -196,11 +196,14 @@ Abra el archivo empleando Sublime y agregue (rotule) cada columna de la tabla, b
 
 #### Paso 3
 
-Desde LibreOffice Calc, seleccione "Archivo->Abrir"
+Desde LibreOffice Calc, seleccione "Archivo->Abrir" y seleccione el archivo correspondiente. 
 
-![Archivo-Abrir](https://user-images.githubusercontent.com/11702322/118379033-879a0900-b58c-11eb-9beb-6df561946db3.png)
+En la ventana de opciones, debe marcar el recuadro de "Otros", como la figura lo muestra
 
-La imagen presentada puede variar en base a la versión de LibreOffice que tenga instalada.
+![Marcar la opción otro](https://user-images.githubusercontent.com/11702322/118380166-9be20400-b594-11eb-9252-4cf728c275f0.png)
 
+#### Paso 4
+
+Con el archivo abierto, lo primero que debe realizar es reemplazar los espacios vacíos por el término NULL; para ello, diríjase a Editar -> Buscar y reemplazar y, en la nueva ventana, en el recuadro de _Buscar_ no escriba nada (así el sistema buscará los recuadros vacíos) y en _Reemplazar_ indique NULL, como se muestra a continuación
 
 
