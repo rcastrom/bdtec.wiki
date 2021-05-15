@@ -148,7 +148,7 @@ Desde sybcentral, realice la consulta
 
 Descargue la información como un archivo de texto (no cierre la consulta, la va a requerir)
 
-
+![Seleccionar Data->Export](https://user-images.githubusercontent.com/11702322/118344308-6977ce80-b4e2-11eb-85bc-8345a9652c9c.png)
 
 
 
