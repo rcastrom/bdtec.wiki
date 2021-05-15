@@ -3,7 +3,7 @@
 * [Instalación de Postgresql](#instalación-de-postgresql).
 * [Migración desde Sybase](#migración-desde-sybase).
 
-  * Obtener la información y descargar.
+  * [Obtener la información y descargar](#obtener-la-información-y-descargar).
   * Adecuar la información.
   * Errores típicos de la migración.
   * Cargar la información hacia Postgresql.
@@ -101,6 +101,48 @@ Restablezca (restaure) la base de datos
 `psql -h localhost -p 5432 -U postgres -f “/home/<su_usuario>/sii.sql” bdtec`
 
 Suponiendo sea _bdtec_ el nombre de la base de datos que haya creado para el proyecto. En cuestión de segundos, contará con la base de datos del proyecto lista para que pueda migrar la información y tener con SII en activo.
+
+## Obtener la información y descargar
+
+Las tablas creadas en la base de datos de Postgre ya contienen llaves foráneas; por lo que, posiblemente se le recomienda eliminarlas e irlas activando conforme realice las migraciones correspondientes. 
+
+El orden que se empleó en particular durante la migración de Sybase hacia Postgre fue el siguiente:
+
+1. Carreras.
+2. Organigrama.
+3. Nivel escolar.
+4. Tipo materia.
+5. Materias.
+6. Materias carreras.
+7. Estatus alumno.
+8. Tipos evaluación.
+9. Planes de estudio.
+10. Períodos escolares.
+11. Aulas.
+12. Personal.
+13. Alumnos.
+14. Alumnos Generales.
+15. Selección Materias.
+16. Grupos.
+17. Horarios.
+18. Nivel de estudios.
+19. Avisos reinscripción.
+
+Las estructuras de las tablas de Sybase hacia PostgreSQL no necesariamente son exactamente iguales, ya que en varias ocasiones, se observaron columnas que no tienen nada de información; por lo que **es sumamente importante verifique las columnas de cada tabla de Postgre vs Sybase**.
+
+Como se empleó Linux, los programas que se emplearán serán:
+
+* [LibreOffice](https://es.libreoffice.org/)
+* [Sublime](https://www.sublimetext.com/3)
+
+### Ejemplo de migración de tabla
+
+El proceso que se realizará a continuación como ejemplo, es que el debe realizarse por cada tabla; por lo que, se indicará el proceso para la tabla "carreras".
+
+#### Paso 1
+Desde sybcentral, realice la consulta
+
+`SELECT * FROM carreras`
 
 
 
