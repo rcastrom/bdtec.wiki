@@ -241,13 +241,13 @@ Acceda a la base de datos
 
 `psql -U postgres -h localhost -d bdtec`
 
-La instrucción correspondiente a la migración, es la siguiente
+La instrucción correspondiente a la migración es la siguiente
 
-`COPY "ITE".<nombre_tabla> FROM '/home/<su_usuario>/Escritorio/migracion/<archivo.csv>' DELIMITER ',' NULL AS 'NULL' CSV HEADER;`
+`COPY "ITE".<nombre_tabla> FROM '<ruta_completa>/<archivo.csv>' DELIMITER ',' NULL AS 'NULL' CSV HEADER;`
 
 Para el ejemplo (suponiendo es la migración para la tabla "carreras"), entonces sería algo como lo siguiente:
 
->COPY "ITE".carreras  FROM  '/home/ricardo/Escritorio/migracion/carreras.csv'  DELIMITER ','  NULL  AS  'NULL'  CSV  HEADER;
+>COPY "ITE".carreras  FROM  '/home/<su_usuario>/Escritorio/migracion/carreras.csv'  DELIMITER ','  NULL  AS  'NULL'  CSV  HEADER;
 
 No olvide terminar con punto y coma (es una instrucción SQL). En caso de haber errores, el sistema le indicará la línea correspondiente al error.
 
