@@ -154,6 +154,9 @@ Posteriormente
 
 ![Dejar la opción delimited text file](https://user-images.githubusercontent.com/11702322/118344446-d723fa80-b4e2-11eb-8bc4-190f73938cae.png)
 
+Guarde el archivo en la ruta /opt/sybase y preferentemente, el nombre de la tabla que esté migrando para indicarle que es extensión .txt
+No olvide la codificación UTF-8
 
+![Guardar en opt - sybase](https://user-images.githubusercontent.com/11702322/118344550-88c32b80-b4e3-11eb-97ef-dd4bef7f02e5.png)
 
 
