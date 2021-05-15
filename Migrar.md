@@ -5,13 +5,16 @@
 
   * [Obtener la información y descargar.](#obtener-la-información-y-descargar)
   * [Adecuar la información.](#adecuar-la-información)
+  * [Cargar la información hacia Postgresql.](#cargar-la-información-hacia-postgresql)
   * Errores típicos de la migración.
-  * Cargar la información hacia Postgresql.
+
 * Permisos sobre la información.
  
 ## Instalación de Postgresql
+
 Existe una gran cantidad de tutoriales referentes a la instalación (ya sea emplee Windows o alguna distribución de Linux); como referente,
 se le recomienda leer los artículos publicados en [DigitalOcean](https://www.digitalocean.com/community/tutorials/how-to-install-and-use-postgresql-on-ubuntu-20-04-es), así como el de [TecMint](https://www.tecmint.com/install-postgresql-and-pgadmin-in-ubuntu/). De forma resumida, los pasos serán los siguientes (favor de revisar los artículos antes mencionados):
+
 1. Instalar el paquete.
 
 `sudo apt install postgresql postgresql-contrib`
@@ -30,9 +33,11 @@ Donde _bdtec_ para el ejemplo, será el nombre de la base de datos donde estará
 
 4. Ingresar a la consola de postgresql
 
-`sudo su - postgres`
-
-`psql`
+>
+>`sudo su - postgres`
+>
+>`psql`
+>
 
 5. Permitir que el usuario creado tenga facultades sobre la base 
 
@@ -220,6 +225,20 @@ Terminado el ajuste de las columnas, ahora en Archivo -> Guardar como, seleccion
 
 Una vez creado el archivo CSV, vuelva a abrirlo con el editor Sublime a fin de reemplazar (eliminar) el símbolo "'" que LibreOffice le anexará durante la conversión.
 
-Para ello, en el menú busque _ Find -> Replace _ donde en _ Find _ deberá indicar el símbolo ' y en reemplazar, dejarlo en blanco (** NO ** vaya a dar un espacio en blanco; simplemente es no indicar nada)
+Para ello, en el menú busque _ Find -> Replace _ donde en _ Find _ deberá indicar el símbolo ' y en reemplazar, dejarlo en blanco (** NO ** vaya a dar un espacio en blanco; simplemente es no indicar nada).
 
- 
+![Eliminar '](https://user-images.githubusercontent.com/11702322/118380674-65a68380-b598-11eb-8888-bd2681ffebcd.png)
+
+Hecho esto, no olvide guardar el archivo.
+
+### Cargar la información hacia Postgresql
+
+Desde terminal, ingrese como el usuario Postgresql 
+
+`sudo -i -u postgres`
+
+Acceda a la base de datos
+
+`psql -U postgres -h localhost -d bdtec`
+
+
