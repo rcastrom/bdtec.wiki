@@ -204,6 +204,22 @@ En la ventana de opciones, debe marcar el recuadro de "Otros", como la figura lo
 
 #### Paso 4
 
-Con el archivo abierto, lo primero que debe realizar es reemplazar los espacios vacíos por el término NULL; para ello, diríjase a Editar -> Buscar y reemplazar y, en la nueva ventana, en el recuadro de _Buscar_ no escriba nada (así el sistema buscará los recuadros vacíos) y en _Reemplazar_ indique NULL, como se muestra a continuación
+Con el archivo abierto, lo primero que debe realizar es reemplazar los espacios vacíos por el término NULL; para ello, diríjase a Editar -> Buscar y reemplazar y, en la nueva ventana, en el recuadro de _ Buscar _ no escriba nada (así el sistema buscará los recuadros vacíos) y en _Reemplazar_ indique NULL, como se muestra a continuación
 
 ![Seleccione Reemplazar como NULL](https://user-images.githubusercontent.com/11702322/118380473-d2b91980-b596-11eb-9cf8-e4c7bbf82e21.png)
+
+Seleccionar _ Reemplazar todo _.
+
+#### Paso 5
+
+Debe ajustar las columnas del archivo al como deberán quedar las columnas en _ Postgre _. Si es necesario agregar columnas o eliminar columnas, es en este paso en donde se realiza, ya que, esta será la información que deberá migrarse.
+
+Terminado el ajuste de las columnas, ahora en Archivo -> Guardar como, seleccione un formato tipo *CSV*.
+
+#### Paso 6
+
+Una vez creado el archivo CSV, vuelva a abrirlo con el editor Sublime a fin de reemplazar (eliminar) el símbolo "'" que LibreOffice le anexará durante la conversión.
+
+Para ello, en el menú busque _ Find -> Replace _ donde en _ Find _ deberá indicar el símbolo ' y en reemplazar, dejarlo en blanco (** NO ** vaya a dar un espacio en blanco; simplemente es no indicar nada)
+
+ 
