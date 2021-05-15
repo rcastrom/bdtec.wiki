@@ -209,15 +209,15 @@ En la ventana de opciones, debe marcar el recuadro de "Otros", como la figura lo
 
 #### Paso 4
 
-Con el archivo abierto, lo primero que debe realizar es reemplazar los espacios vacíos por el término NULL; para ello, diríjase a Editar -> Buscar y reemplazar y, en la nueva ventana, en el recuadro de _ Buscar _ no escriba nada (así el sistema buscará los recuadros vacíos) y en _Reemplazar_ indique NULL, como se muestra a continuación
+Con el archivo abierto, lo primero que debe realizar es reemplazar los espacios vacíos por el término NULL; para ello, diríjase a Editar -> Buscar y reemplazar y, en la nueva ventana, en el recuadro de _Buscar_ no escriba nada (así el sistema buscará los recuadros vacíos) y en _Reemplazar_ indique NULL, como se muestra a continuación
 
 ![Seleccione Reemplazar como NULL](https://user-images.githubusercontent.com/11702322/118380473-d2b91980-b596-11eb-9cf8-e4c7bbf82e21.png)
 
-Seleccionar _ Reemplazar todo _.
+Seleccionar _Reemplazar todo_.
 
 #### Paso 5
 
-Debe ajustar las columnas del archivo al como deberán quedar las columnas en _ Postgre _. Si es necesario agregar columnas o eliminar columnas, es en este paso en donde se realiza, ya que, esta será la información que deberá migrarse.
+Debe ajustar las columnas del archivo al como deberán quedar las columnas en _Postgre_. Si es necesario agregar columnas o eliminar columnas, es en este paso en donde se realiza, ya que, esta será la información que deberá migrarse.
 
 Terminado el ajuste de las columnas, ahora en Archivo -> Guardar como, seleccione un formato tipo *CSV*.
 
@@ -225,7 +225,7 @@ Terminado el ajuste de las columnas, ahora en Archivo -> Guardar como, seleccion
 
 Una vez creado el archivo CSV, vuelva a abrirlo con el editor Sublime a fin de reemplazar (eliminar) el símbolo "'" que LibreOffice le anexará durante la conversión.
 
-Para ello, en el menú busque _ Find -> Replace _ donde en _ Find _ deberá indicar el símbolo ' y en reemplazar, dejarlo en blanco (** NO ** vaya a dar un espacio en blanco; simplemente es no indicar nada).
+Para ello, en el menú busque _Find -> Replace_ donde en _Find_ deberá indicar el símbolo ' y en reemplazar, dejarlo en blanco (**NO** vaya a dar un espacio en blanco; simplemente es no indicar nada).
 
 ![Eliminar '](https://user-images.githubusercontent.com/11702322/118380674-65a68380-b598-11eb-8888-bd2681ffebcd.png)
 
@@ -241,4 +241,15 @@ Acceda a la base de datos
 
 `psql -U postgres -h localhost -d bdtec`
 
+La instrucción correspondiente a la migración, es la siguiente
+
+`COPY "ITE".<nombre_tabla> FROM '/home/<su_usuario>/Escritorio/migracion/<archivo.csv>' DELIMITER ',' NULL AS 'NULL' CSV HEADER;`
+
+Para el ejemplo (suponiendo es la migración para la tabla "carreras"), entonces sería algo como lo siguiente:
+
+>COPY "ITE".carreras  FROM  '/home/ricardo/Escritorio/migracion/carreras.csv'  DELIMITER ','  NULL  AS  'NULL'  CSV  HEADER;
+
+No olvide terminar con punto y coma (es una instrucción SQL). En caso de haber errores, el sistema le indicará la línea correspondiente al error.
+
+Mediante esta instrucción, el copiar la información del archivo CSV hacia la tabla es realizada en segundos (suponiendo no tenga errores el archivo).
 
