@@ -146,6 +146,8 @@ Desde sybcentral, realice la consulta
 
 ![Consulta de carreras desde isql](https://user-images.githubusercontent.com/11702322/118344060-2b2ddf80-b4e1-11eb-9a5f-b3229c0dc226.png)
 
+Descargue la información como un archivo de texto (no cierre la consulta, la va a requerir)
+
 
 
 
