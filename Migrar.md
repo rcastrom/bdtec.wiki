@@ -150,7 +150,9 @@ Descargue la información como un archivo de texto (no cierre la consulta, la va
 
 ![Seleccionar Data->Export](https://user-images.githubusercontent.com/11702322/118344308-6977ce80-b4e2-11eb-85bc-8345a9652c9c.png)
 
+Posteriormente
 
+![Dejar la opción delimited text file](https://user-images.githubusercontent.com/11702322/118344446-d723fa80-b4e2-11eb-8bc4-190f73938cae.png)
 
 
 
