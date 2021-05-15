@@ -206,4 +206,4 @@ En la ventana de opciones, debe marcar el recuadro de "Otros", como la figura lo
 
 Con el archivo abierto, lo primero que debe realizar es reemplazar los espacios vacíos por el término NULL; para ello, diríjase a Editar -> Buscar y reemplazar y, en la nueva ventana, en el recuadro de _Buscar_ no escriba nada (así el sistema buscará los recuadros vacíos) y en _Reemplazar_ indique NULL, como se muestra a continuación
 
-
+![Seleccione Reemplazar como NULL](https://user-images.githubusercontent.com/11702322/118380473-d2b91980-b596-11eb-9cf8-e4c7bbf82e21.png)
