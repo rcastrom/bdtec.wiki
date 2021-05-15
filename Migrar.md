@@ -190,5 +190,14 @@ Ahora, para cambiar al propietario del archivo
 
 #### Paso 2
 
-Desde LibreOffice Calc, seleccione "Abrir"
+Abra el archivo empleando Sublime y agregue (rotule) cada columna de la tabla, basándose en la ventana de isql. Cada nombre de la columna, deberá ser separada por una coma.
+
+#### Paso 3
+
+Desde LibreOffice Calc, seleccione "Archivo->Abrir"
+
+![Archivo-Abrir](https://user-images.githubusercontent.com/11702322/118379033-879a0900-b58c-11eb-9beb-6df561946db3.png)
+
+La imagen presentada puede variar en base a la versión de LibreOffice que tenga instalada.
+
 
