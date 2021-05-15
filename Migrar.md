@@ -3,8 +3,8 @@
 * [Instalación de Postgresql](#instalación-de-postgresql).
 * [Migración desde Sybase](#migración-desde-sybase).
 
-  * [Obtener la información y descargar](#obtener-la-información-y-descargar).
-  * Adecuar la información.
+  * [Obtener la información y descargar.](#obtener-la-información-y-descargar)
+  * [Adecuar la información.](#adecuar-la-información)
   * Errores típicos de la migración.
   * Cargar la información hacia Postgresql.
 * Permisos sobre la información.
@@ -72,6 +72,7 @@ Por último, instale el paquete
 Esta acción le instalará varios paquetes que le permitirán tener instalado a pgadmin4 sobre Apache 2; en caso de que no contar con éste último (por ejemplo, porque tiene Nginx), entonces instale pgadmin4 en su lugar.
 
 Hecho ésto, debe correr el script de configuración
+
 `sudo /usr/pgadmin4/bin/setup-web.sh`
 
 A fin de que únicamente el usuario que designe pueda acceder a esta interfaz gráfica. El formato del usuario autorizado debe ser tipo correo electrónico.
@@ -88,9 +89,9 @@ Debido a que el sistema fué creado en el Instituto Tecnológico de Ensenada (IT
 
 Una vez tenga clonado el proyecto, encontrará dentro de la carpeta _bd_ al archivo _sii.sql_, mismo que contiene la estructura necesaria para que pueda usar al sistema (obviamente, las tablas no contienen nada de información ya que el siguiente paso será el de migrar la información desde Sybase hacia su base de postgres).
 
-Desde terminal, mueva al archivo _sii.sql_ hacia otra ruta (por ejemplo, /home/<su_usuario>/)
+Desde terminal, mueva al archivo _sii.sql_ hacia otra ruta (por ejemplo, /home/<su_usuario>/Escritorio/migracion)
 
-`sudo mv sii.sql /home/<su_usuario>/`
+`sudo mv sii.sql /home/<su_usuario>/Escritorio/migracion/sii.sql`
 
 Aún en consola, ingrese a postgresql
 
@@ -98,7 +99,7 @@ Aún en consola, ingrese a postgresql
 
 Restablezca (restaure) la base de datos
 
-`psql -h localhost -p 5432 -U postgres -f “/home/<su_usuario>/sii.sql” bdtec`
+`psql -h localhost -p 5432 -U postgres -f “/home/<su_usuario>/Escritorio/migracion/sii.sql” bdtec`
 
 Suponiendo sea _bdtec_ el nombre de la base de datos que haya creado para el proyecto. En cuestión de segundos, contará con la base de datos del proyecto lista para que pueda migrar la información y tener con SII en activo.
 
@@ -122,13 +123,14 @@ El orden que se empleó en particular durante la migración de Sybase hacia Post
 12. Personal.
 13. Alumnos.
 14. Alumnos Generales.
-15. Selección Materias.
-16. Grupos.
-17. Horarios.
-18. Nivel de estudios.
-19. Avisos reinscripción.
+15. Historial alumnos
+16. Selección Materias.
+17. Grupos.
+18. Horarios.
+19. Nivel de estudios.
+20. Avisos reinscripción.
 
-Las estructuras de las tablas de Sybase hacia PostgreSQL no necesariamente son exactamente iguales, ya que en varias ocasiones, se observaron columnas que no tienen nada de información; por lo que **es sumamente importante verifique las columnas de cada tabla de Postgre vs Sybase**.
+Las estructuras de las tablas de Sybase hacia PostgreSQL no necesariamente son exactamente iguales, ya que en varias ocasiones, se observaron columnas que no tienen nada de información; por lo que **es sumamente importante verifique las columnas de cada tabla de Postgre vs Sybase**. En la carpeta _tablas_ encontrará un archivo comprimido en el formato 7z con una imagen de las estructuras de cada tabla así como sus relaciones.
 
 Como se empleó Linux, los programas que se emplearán serán:
 
@@ -138,6 +140,10 @@ Como se empleó Linux, los programas que se emplearán serán:
 ### Ejemplo de migración de tabla
 
 El proceso que se realizará a continuación como ejemplo, es que el debe realizarse por cada tabla; por lo que, se indicará el proceso para la tabla "carreras".
+
+#### Aviso
+
+Cada institución puede modificar las tablas en base a sus requerimientos; la estructura presentada está en función al ITE debido a los cambios que se realizaron al sistema para irlo ajustando a sus necesidades.
 
 #### Paso 1
 Desde sybcentral, realice la consulta
@@ -160,4 +166,29 @@ No olvide la codificación UTF-8
 
 ![Guardar en opt - sybase](https://user-images.githubusercontent.com/11702322/118344550-88c32b80-b4e3-11eb-97ef-dd4bef7f02e5.png)
 
+No olvide que la ventana de isql aún se encuentra activa.
+
+### Adecuar la información
+
+El archivo creado está en la ruta de /opt/sybase, por lo que deberá moverlo a una nueva ubicación y cambiarle las propiedades del archivo, ya que actualmente, siendo _sybase_ el propietario de la ruta /opt/sybase/ el archivo "le pertenece". 
+
+#### Paso 1
+
+Mover el archivo hacia la ubicación donde esté realizando la migración (todas las anotaciones se realizan suponiendo Linux).
+
+Desde terminal
+
+`sudo mv /opt/sybase/carreras.txt /home/<su_usuario>/Escritorio/migracion/carreras.txt`
+
+Ahora, para cambiar al propietario del archivo
+
+>
+>`cd /home/<su_usuario>/Escritorio/migracion/`
+>
+>`sudo chown <su_usuario>:<su_usuario> carreras.txt`
+>
+
+#### Paso 2
+
+Desde LibreOffice Calc, seleccione "Abrir"
 
